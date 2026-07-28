@@ -224,10 +224,6 @@ The public samples are deliberately small and adapted for review:
 
 Each sample explains what it demonstrates and what was intentionally omitted. See [Code samples](code-samples/README.md).
 
-## Screenshots
-
-No private or account-bearing screenshots were published automatically. A safe six-screen capture plan is documented in [assets/screenshots/README.md](assets/screenshots/README.md). This avoids publishing real account data, private URLs, or unverifiable substitute interfaces.
-
 ## Testing and quality
 
 Verified quality mechanisms include:
