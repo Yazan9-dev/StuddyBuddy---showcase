@@ -1,0 +1,66 @@
+// Sanitized relational excerpt for architecture review.
+// This is not the complete StudyBuddy production schema.
+
+enum AccountCodePurpose {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
+model User {
+  id            Int          @id @default(autoincrement())
+  email         String       @unique
+  passwordHash  String
+  emailVerified Boolean      @default(false)
+  profile       Profile?
+  enrollments   Enrollment[]
+  notes         Note[]
+}
+
+model Profile {
+  id         Int     @id @default(autoincrement())
+  userId     Int     @unique
+  university String?
+  major      String?
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Course {
+  id          Int          @id @default(autoincrement())
+  code        String       @unique
+  title       String
+  enrollments Enrollment[]
+  notes       Note[]
+}
+
+model Enrollment {
+  id       Int    @id @default(autoincrement())
+  userId   Int
+  courseId Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+}
+
+model Note {
+  id       Int    @id @default(autoincrement())
+  userId   Int
+  courseId Int
+  title    String
+  content  String
+  isPublic Boolean @default(true)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+model AccountCode {
+  id         Int                @id @default(autoincrement())
+  email      String
+  codeHash   String
+  purpose    AccountCodePurpose
+  expiresAt  DateTime
+  consumedAt DateTime?
+  attempts   Int                @default(0)
+
+  @@index([email, purpose])
+}
